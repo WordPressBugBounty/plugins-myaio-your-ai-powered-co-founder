@@ -1,0 +1,523 @@
+.myaio-installer-wrap {
+    max-width: 1120px;
+    margin-top: 24px;
+}
+
+.myaio-installer-wrap > h1 {
+    margin: 0 0 30px;
+    color: #111827;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.myaio-stepper {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(120px, 1fr));
+    margin: 0 0 38px;
+}
+
+.myaio-step {
+    position: relative;
+    min-width: 0;
+    color: #6b7280;
+}
+
+.myaio-step:not(:last-child)::after {
+    position: absolute;
+    top: 15px;
+    right: 12px;
+    left: 42px;
+    height: 2px;
+    background: #d1d5db;
+    content: "";
+}
+
+.myaio-step.is-complete:not(:last-child)::after {
+    background: #00a33a;
+}
+
+.myaio-step-marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 2px solid #b7bec8;
+    border-radius: 50%;
+    background: #f0f0f1;
+    color: #4b5563;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.myaio-step-check {
+    display: none;
+}
+
+.myaio-step.is-complete .myaio-step-marker {
+    border-color: #00a33a;
+    background: #00a33a;
+    color: #fff;
+}
+
+.myaio-step.is-complete .myaio-step-number {
+    display: none;
+}
+
+.myaio-step.is-complete .myaio-step-check {
+    display: inline;
+}
+
+.myaio-step.is-current {
+    color: #0875c1;
+}
+
+.myaio-step.is-current .myaio-step-marker {
+    border-color: #0875c1;
+    background: #fff;
+    color: #0875c1;
+    box-shadow: 0 0 0 4px rgba(8, 117, 193, .12);
+}
+
+.myaio-step-label {
+    max-width: 155px;
+    margin-top: 9px;
+    color: currentColor;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.myaio-progress-track {
+    height: 7px;
+    margin: 0 0 26px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #dfe2e6;
+}
+
+.myaio-progress-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #2271b1, #00a33a);
+    transition: width .3s ease;
+}
+
+.myaio-stage-card,
+.myaio-api-card {
+    box-sizing: border-box;
+    max-width: 1050px;
+    padding: 30px;
+    border: 1px solid #c6cbd1;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+}
+
+.myaio-stage-card[hidden] {
+    display: none !important;
+}
+
+.myaio-stage-card h2,
+.myaio-api-card h2 {
+    margin: 0 0 10px;
+    color: #111827;
+    font-size: 20px;
+}
+
+.myaio-stage-card > p {
+    margin: 0 0 24px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.myaio-check-list,
+.myaio-plugin-list {
+    overflow: hidden;
+    border: 1px solid #e0e4e8;
+    border-radius: 6px;
+}
+
+.myaio-requirement,
+.myaio-plugin-row {
+    display: grid;
+    grid-template-columns: 34px minmax(170px, 1fr) minmax(190px, 1fr);
+    gap: 10px;
+    align-items: center;
+    padding: 15px 18px;
+    border-bottom: 1px solid #e7eaee;
+}
+
+.myaio-requirement:last-child,
+.myaio-plugin-row:last-child {
+    border-bottom: 0;
+}
+
+.myaio-plugin-row {
+    grid-template-columns: 1fr auto;
+}
+
+.myaio-check-icon {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border-radius: 50%;
+    background: #d63638;
+    color: #fff;
+    font-weight: 700;
+}
+
+.myaio-requirement.is-passed .myaio-check-icon {
+    background: #00a33a;
+}
+
+.myaio-requirement-name strong,
+.myaio-requirement-value strong {
+    display: block;
+    color: #1f2937;
+}
+
+.myaio-requirement-name small,
+.myaio-requirement-value small {
+    display: block;
+    margin-top: 3px;
+    color: #6b7280;
+}
+
+.myaio-requirement-help {
+    grid-column: 2 / -1;
+    margin-top: -2px;
+    color: #b32d2e;
+    font-size: 12px;
+}
+
+.myaio-stage-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.myaio-stage-actions .button,
+.myaio-api-submit {
+    min-height: 40px;
+    padding: 0 20px;
+}
+
+.myaio-status-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eef0f2;
+    color: #59636f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.myaio-status-pill.is-active {
+    background: #e5f7eb;
+    color: #087a31;
+}
+
+.myaio-import-option {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #cfd6dc;
+    border-radius: 6px;
+    background: #f8fafb;
+}
+
+.myaio-import-option input {
+    margin-top: 2px;
+}
+
+.myaio-import-option small {
+    display: block;
+    margin-top: 4px;
+    color: #626d78;
+}
+
+.myaio-import-option.is-disabled {
+    opacity: .65;
+}
+
+.myaio-processing-card {
+    padding: 60px 30px;
+    text-align: center;
+}
+
+.myaio-processing-card .spinner {
+    float: none;
+    margin: 0 auto 18px;
+}
+
+.myaio-conflict-warning {
+    margin-bottom: 20px;
+    padding: 15px 18px;
+    border-left: 4px solid #dba617;
+    background: #fff8e5;
+    color: #4f3e08;
+}
+
+.myaio-conflict-success {
+    padding: 15px 18px;
+    border-left: 4px solid #00a33a;
+    background: #edfaf1;
+    color: #14532d;
+}
+
+.myaio-conflict-list {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    border: 1px solid #e0e4e8;
+    border-radius: 6px;
+}
+
+.myaio-conflict-success + .myaio-conflict-list {
+    margin-top: 16px;
+}
+
+.myaio-conflict-item {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    margin: 0;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e7eaee;
+    background: #fff;
+    transition: background-color .2s ease;
+}
+
+.myaio-conflict-item:last-child {
+    border-bottom: 0;
+}
+
+.myaio-conflict-icon {
+    display: grid;
+    width: 26px;
+    height: 26px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fcf0d4;
+    color: #8a6100;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.myaio-conflict-name strong {
+    display: block;
+    color: #1f2937;
+    font-size: 14px;
+}
+
+.myaio-conflict-name small {
+    display: block;
+    margin-top: 2px;
+    color: #8a6100;
+    font-size: 12px;
+}
+
+.myaio-conflict-item.is-deactivated {
+    background: #f6fbf8;
+}
+
+.myaio-conflict-item.is-deactivated .myaio-conflict-icon {
+    background: #00a33a;
+    color: #fff;
+}
+
+.myaio-conflict-item.is-deactivated .myaio-conflict-name strong {
+    color: #4b5563;
+}
+
+.myaio-conflict-item.is-deactivated .myaio-conflict-name small {
+    color: #087a31;
+}
+
+.myaio-status-pill.is-done {
+    background: #e5f7eb;
+    color: #087a31;
+}
+
+.wp-core-ui .button.myaio-deactivate-btn {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    min-width: 128px;
+    min-height: 36px;
+    padding: 0 16px;
+    border-color: #d63638;
+    border-radius: 4px;
+    background: #fff;
+    color: #b32d2e;
+    font-weight: 600;
+}
+
+.wp-core-ui .button.myaio-deactivate-btn:hover,
+.wp-core-ui .button.myaio-deactivate-btn:focus {
+    border-color: #b32d2e;
+    background: #d63638;
+    color: #fff;
+}
+
+.wp-core-ui .button.myaio-deactivate-btn:focus {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #d63638;
+    outline: 0;
+}
+
+.wp-core-ui .button.myaio-deactivate-btn:disabled,
+.wp-core-ui .button.myaio-deactivate-btn[disabled] {
+    border-color: #e3a5a6 !important;
+    background: #fff !important;
+    color: #c98a8b !important;
+    cursor: not-allowed;
+}
+
+.wp-core-ui .button.myaio-deactivate-btn.is-busy[disabled] {
+    color: #b32d2e !important;
+    cursor: progress;
+}
+
+.myaio-btn-spinner {
+    display: none;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: myaio-spin .7s linear infinite;
+}
+
+.myaio-deactivate-btn.is-busy .myaio-btn-spinner {
+    display: inline-block;
+}
+
+.myaio-row-error {
+    grid-column: 2 / -1;
+    color: #b32d2e;
+    font-size: 12px;
+}
+
+.myaio-row-error:empty {
+    display: none;
+}
+
+@keyframes myaio-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .myaio-btn-spinner {
+        animation-duration: 2s;
+    }
+}
+
+@media (max-width: 600px) {
+    .myaio-conflict-item {
+        grid-template-columns: 30px 1fr;
+    }
+
+    .myaio-conflict-item .myaio-deactivate-btn,
+    .myaio-conflict-item .myaio-status-pill {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
+
+.myaio-inline-error {
+    margin-top: 16px;
+    color: #b32d2e;
+}
+
+.myaio-api-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    max-width: 680px;
+}
+
+.myaio-api-input-wrap {
+    position: relative;
+    flex: 1;
+}
+
+.myaio-api-input-wrap input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 44px 0 13px;
+}
+
+.myaio-key-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #5f6b77;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.myaio-key-toggle .dashicons {
+    line-height: 32px;
+}
+
+.myaio-api-help {
+    max-width: 680px;
+    margin: 12px 0 0;
+    color: #4b5563;
+    line-height: 1.55;
+}
+
+.myaio-api-help + .myaio-api-help {
+    margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+    .myaio-stepper {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 24px;
+    }
+
+    .myaio-step:nth-child(3)::after {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .myaio-stepper {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .myaio-step:nth-child(2)::after,
+    .myaio-step:nth-child(4)::after {
+        display: none;
+    }
+
+    .myaio-requirement {
+        grid-template-columns: 34px 1fr;
+    }
+
+    .myaio-requirement-value,
+    .myaio-requirement-help {
+        grid-column: 2;
+    }
+
+    .myaio-api-input-row {
+        flex-direction: column;
+    }
+}
